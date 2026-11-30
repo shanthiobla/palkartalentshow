@@ -1,0 +1,198 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Palker Talent Show Registration</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f0ff;
+            margin: 0;
+            padding: 20px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: 20px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #6336a5;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 25px;
+        }
+
+        h2 {
+            color: #6336a5;
+            font-size: 19px;
+            margin-top: 25px;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 8px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin: 15px 0 6px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        textarea {
+            resize: vertical;
+        }
+
+        button {
+            width: 100%;
+            background: #6336a5;
+            color: white;
+            padding: 14px;
+            border: none;
+            border-radius: 6px;
+            font-size: 17px;
+            margin-top: 25px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #49247e;
+        }
+
+        .note {
+            background: #f3f0ff;
+            padding: 12px;
+            border-radius: 6px;
+            font-size: 13px;
+            color: #555;
+        }
+
+        .required {
+            color: red;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🎤 Palker Talent Show</h1>
+    <p class="subtitle">Registration Form</p>
+
+    <form id="registrationForm">
+
+        <h2>1. Participant Details</h2>
+
+        <label>Participant Full Name <span class="required">*</span></label>
+        <input type="text" name="participantName" required>
+
+        <label>Parent / Guardian Name <span class="required">*</span></label>
+        <input type="text" name="parentName" required>
+
+        <label>Phone Number <span class="required">*</span></label>
+        <input type="tel" name="phone" required
+               pattern="[0-9+() -]{7,20}"
+               placeholder="Enter phone number">
+
+        <label>Email Address <span class="required">*</span></label>
+        <input type="email" name="email" required>
+
+        <label>Home Address <span class="required">*</span></label>
+        <textarea name="address" rows="3" required
+                  placeholder="Street, City, State, ZIP"></textarea>
+
+        <h2>2. Talent Information</h2>
+
+        <label>Talent Category <span class="required">*</span></label>
+        <select name="category" required>
+            <option value="">Select your talent</option>
+            <option>Singing</option>
+            <option>Dance</option>
+            <option>Musical Instrument</option>
+            <option>Drama / Acting</option>
+            <option>Comedy</option>
+            <option>Magic Show</option>
+            <option>Other</option>
+        </select>
+
+        <label>Performance / Talent Description</label>
+        <textarea name="performance" rows="3"
+                  placeholder="Describe your performance"></textarea>
+
+        <label>Number of Participants</label>
+        <input type="number" name="participants"
+               min="1" max="20" value="1" required>
+
+        <h2>3. Payment Details</h2>
+
+        <label>Registration Fee ($) <span class="required">*</span></label>
+        <input type="number" name="amount" min="0"
+               step="0.01" required placeholder="Enter amount">
+
+        <label>Payment Method <span class="required">*</span></label>
+        <select name="paymentMethod" required>
+            <option value="">Select payment method</option>
+            <option>Venmo</option>
+            <option>Zelle</option>
+            <option>PayPal</option>
+            <option>Cash</option>
+            <option>Other</option>
+        </select>
+
+        <label>Payment Reference / Confirmation Number</label>
+        <input type="text" name="paymentReference"
+               placeholder="Enter transaction reference">
+
+        <label>Payment Status</label>
+        <select name="paymentStatus">
+            <option>Pending</option>
+            <option>Paid</option>
+        </select>
+
+        <p class="note">
+            Please do not enter credit card numbers, bank account
+            numbers or CVV details in this form.
+        </p>
+
+        <button type="submit">Submit Registration</button>
+
+    </form>
+
+</div>
+
+<script>
+    document.getElementById("registrationForm")
+        .addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            alert("Registration form completed! Connect a backend to save your registration.");
+
+        });
+</script>
+
+</body>
+</html>
